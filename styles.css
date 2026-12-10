@@ -224,3 +224,6 @@ html.cart-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .cart-toast{transition:none}
 }
+
+img{color:transparent;font-size:0}
+.mi-th,.pdp-media{background-color:rgba(0,0,0,.06)}

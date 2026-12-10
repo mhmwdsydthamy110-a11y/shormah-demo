@@ -5,7 +5,7 @@
   var last = null;
   function onScroll() {
     var s = window.scrollY > 30;
-    if (s !== last) { head.classList.toggle('solid', s); last = s; }
+    if (head && s !== last) { head.classList.toggle('solid', s); last = s; }
     var bar = document.getElementById('bar');
     if (bar) bar.classList.toggle('show', window.scrollY > 420);
   }

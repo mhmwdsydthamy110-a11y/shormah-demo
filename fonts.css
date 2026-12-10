@@ -2,3 +2,6 @@
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Tajawal-500.woff2) format('woff2')}
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/Tajawal-700.woff2) format('woff2')}
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/Tajawal-800.woff2) format('woff2')}
+
+img{color:transparent;font-size:0}
+.mi-th,.pdp-media{background-color:rgba(0,0,0,.06)}
