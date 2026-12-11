@@ -165,17 +165,16 @@
     elTotal.innerHTML = t > 0 ? ltr(t) + ' ر.س' : '<span class="cart-tbd">يُحدَّد من الفرع</span>';
     elHint.textContent = hasUnpriced()
       ? (t > 0 ? 'الأسعار المعلّمة «السعر من الفرع» ما تنحسب في الإجمالي، ويحددها الفرع.'
-               : 'الأسعار تُحدَّد من الفرع. أرسل الطلب ونأكده لك بالسعر.')
+               : 'الأسعار تُحدَّد من الفرع.')
       : 'الإجمالي شامل كل المنتجات في السلة.';
 
-    var txt = orderText();
     var acts = '';
-    if (CFG.phone) {
-      acts += '<a class="cart-send" id="cartSend" target="_blank" rel="noopener" href="https://wa.me/' + CFG.phone + '?text=' + encodeURIComponent(txt) + '">أرسل الطلب على واتساب</a>';
-    } else if (CFG.ig) {
-      acts += '<a class="cart-send" id="cartSend" target="_blank" rel="noopener" href="' + CFG.ig + '">أرسل الطلب على إنستقرام</a>'
-        + '<button type="button" class="cart-copy" id="cartCopy">انسخ الطلب</button>';
-    }
+    acts += '<button type="button" class="cart-send" id="cartPreview">اعرض الملخص</button>';
+    acts += '<div class="cart-preview" id="cartPreviewBox" hidden>'
+      + '<p class="cart-preview-title">دي الرسالة اللي كانت هتتبعت للمطعم لو كان ده الموقع الرسمي — معاينة بس، مفيش أي رسالة بتتبعت من هنا.</p>'
+      + '<pre class="cart-preview-text" id="cartPreviewText"></pre>'
+      + '<button type="button" class="cart-copy" id="cartCopy">انسخ الملخص</button></div>';
+    acts += '<p class="cart-note-preview">معاينة تصميم: مفيش أي رسالة بتتبعت من الموقع، ومفيش طلب بيوصل للمطعم. للتواصل معاهم استخدم لينك واتساب أو إنستقرام اللي في الصفحة.</p>';
     acts += '<button type="button" class="cart-clear" id="cartClear">امسح السلة</button>';
     elActions.innerHTML = acts;
   }
@@ -210,9 +209,19 @@
       save(); render(); closeSheet();
       return;
     }
+    if (t.closest('#cartPreview')) {
+      var box = document.getElementById('cartPreviewBox');
+      var pre = document.getElementById('cartPreviewText');
+      if (box) {
+        box.hidden = !box.hidden;
+        if (!box.hidden && pre) pre.textContent = orderText();
+        t.textContent = box.hidden ? 'اعرض الملخص' : 'اخفي الملخص';
+      }
+      return;
+    }
     if (t.closest('#cartCopy')) {
       var txt = orderText();
-      var done = function () { t.textContent = 'تم النسخ ✓'; setTimeout(function () { t.textContent = 'انسخ الطلب'; }, 1900); };
+      var done = function () { t.textContent = 'تم النسخ ✓'; setTimeout(function () { t.textContent = 'انسخ الملخص'; }, 1900); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
       } else { fallbackCopy(txt); done(); }
